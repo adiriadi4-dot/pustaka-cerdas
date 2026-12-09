@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PUSTAKA CERDAS — Ribuan Buku, Satu Pintu Menuju Ilmu. Jelajahi katalog buku digital.">
+  <title>PUSTAKA CERDAS | Perpustakaan Digital</title>
+  <style>
+    :root{--green:#123f35;--green2:#1c6651;--gold:#d9b96e;--ink:#17231f;--muted:#6d7b75;--paper:#f5f7f4;--white:#fff;--line:#e4eae5;--shadow:0 12px 35px rgba(20,55,43,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}button,input,select{font:inherit}.topbar{background:#0d3029;color:#eaf3ee;padding:10px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.3px;color:var(--green)}.brandmark{width:42px;height:42px;border-radius:13px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:23px}
+    .brand small{display:block;font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:650;margin-top:2px}.navlinks{display:flex;gap:22px;font-size:14px;color:#52615a}.navlinks a:hover{color:var(--green2)}
+    .btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green2);color:white;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn-outline{background:white;color:var(--green);border:1px solid var(--line)}
+    .hero{background:radial-gradient(circle at 80% 15%,rgba(217,185,110,.18),transparent 28%),linear-gradient(120deg,#10382f,#1b5c49);color:white;padding:68px 22px 62px}
+    .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px}.eyebrow{color:#e5cb8e;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(35px,5vw,58px);line-height:1.08;margin:14px 0 16px;letter-spacing:-1.7px}.hero p{color:#d8e7df;line-height:1.7;max-width:620px;margin:0 0 25px}.searchbox{display:flex;background:white;border-radius:14px;padding:6px;max-width:650px;box-shadow:0 12px 30px #09261f55}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px;color:var(--ink)}.searchbox button{border-radius:10px}
+    .hero-note{border:1px solid #ffffff30;background:#ffffff0d;border-radius:20px;padding:25px}.hero-note .big{font-size:42px;font-weight:850;color:#f0d99e}.hero-note p{font-size:14px;margin:7px 0 0}
+    main{max-width:1180px;margin:0 auto;padding:38px 22px 70px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-3px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:23px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:42px 0 18px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.5px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .categories{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:white;color:#53635b;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:13px}.chip.active,.chip:hover{background:var(--green);border-color:var(--green);color:white}
+    .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools select{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.book{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;box-shadow:0 5px 18px #183e2b08}.book:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .cover{height:190px;display:grid;place-items:center;text-align:center;padding:18px;color:white;background:linear-gradient(145deg,#174b3c,#0b2d27);position:relative;overflow:hidden}.cover:before,.cover:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:180px;height:180px}.cover:after{width:130px;height:130px}.cover .covertext{z-index:1}.cover b{display:block;font-family:Georgia,serif;font-size:21px;line-height:1.2}.cover small{display:block;margin-top:10px;color:#e6d39e;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+    .bookbody{padding:15px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--green2);font-weight:800}.book h3{font-size:15px;line-height:1.35;margin:7px 0 5px}.author{font-size:12px;color:var(--muted);min-height:18px}.bookfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}.bookfoot a{font-size:12px;font-weight:750;color:var(--green2)}
+    .empty{display:none;padding:35px;text-align:center;background:white;border:1px dashed #cbd7ce;border-radius:15px;color:var(--muted);grid-column:1/-1}
+    .notice{margin-top:30px;padding:17px 19px;border-radius:13px;background:#fff8e8;border:1px solid #f0dfb5;color:#66552e;font-size:13px;line-height:1.6}
+    footer{background:#0d3029;color:#dce9e2;padding:32px 22px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner p{font-size:12px;color:#b7c9bf;margin:7px 0}
+    .admin-panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:25px}.admin-panel.open{display:block}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.admin-grid input,.admin-grid select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero-inner{grid-template-columns:1fr}.hero-note{display:none}.navlinks{display:none}}
+    @media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.cover{height:155px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.hero{padding:48px 18px}.section-head{align-items:start;flex-direction:column}.nav{padding:12px 17px}main{padding:28px 16px 50px}.admin-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><span>Perpustakaan digital untuk semua</span><span>Ribuan Buku, Satu Pintu Menuju Ilmu.</span></div>
+  <header><nav class="nav">
+    <a class="brand" href="#"><span class="brandmark">✦</span><span>PUSTAKA CERDAS<small>DIGITAL LIBRARY</small></span></a>
+    <div class="navlinks"><a href="#beranda">Beranda</a><a href="#koleksi">Koleksi Buku</a><a href="#kategori">Kategori</a><a href="#tentang">Tentang</a></div>
+    <button class="btn btn-outline" id="adminToggle">Kelola Koleksi</button>
+  </nav></header>
+  <section class="hero" id="beranda"><div class="hero-inner">
+    <div><div class="eyebrow">Open knowledge • Digital library</div><h1>Jelajahi Dunia<br><span style="color:#e7ca82">Pengetahuan.</span></h1>
+      <p>Temukan bacaan, perluas wawasan, dan mulai perjalanan belajar Anda. Cari koleksi berdasarkan judul, penulis, atau kategori.</p>
+      <div class="searchbox"><input id="searchInput" type="search" placeholder="Cari judul buku, penulis, atau topik..."><button class="btn" id="searchBtn">Cari Buku</button></div>
+    </div>
+    <div class="hero-note"><div class="big">Baca • Belajar • Bertumbuh</div><p>Ruang pengetahuan digital yang dapat dijelajahi kapan saja dan dari mana saja.</p></div>
+  </div></section>
+  <main>
+    <div class="stats"><div class="stat"><strong id="totalBooks">0</strong><span>Koleksi terdaftar</span></div><div class="stat"><strong id="totalCategories">0</strong><span>Kategori tersedia</span></div><div class="stat"><strong>Terbuka</strong><span>Akses katalog untuk semua</span></div></div>
+    <section id="kategori"><div class="section-head"><div><h2>Jelajahi Kategori</h2><p>Pilih bidang bacaan yang ingin Anda temukan.</p></div></div><div class="categories" id="categoryList"></div></section>
+    <section id="koleksi"><div class="section-head"><div><h2>Katalog Buku</h2><p>Gunakan pencarian dan filter untuk menemukan koleksi.</p></div><div class="tools"><select id="sortSelect"><option value="title">Urutkan: Judul A–Z</option><option value="newest">Terbaru ditambahkan</option></select></div></div>
+      <div class="grid" id="bookGrid"></div><div class="empty" id="emptyState">Buku tidak ditemukan. Coba kata kunci atau kategori lain.</div>
+    </section>
+    <div class="notice"><b>Informasi akses buku:</b> Katalog ini menampilkan tautan menuju sumber buku. Pastikan setiap tautan digunakan sesuai izin, lisensi, dan ketentuan pemilik situs. Tidak semua buku tersedia untuk dibaca atau diunduh secara gratis.</div>
+    <section class="admin-panel" id="adminPanel"><h2 style="margin:0 0 6px">Kelola Koleksi (Demo)</h2><p style="font-size:13px;color:var(--muted)">Tambahkan data buku untuk pratinjau di browser ini. Data demo tersimpan di perangkat melalui localStorage, belum tersinkron ke server.</p>
+      <div class="admin-grid">
+        <input id="bookTitle" placeholder="Judul buku *"><input id="bookAuthor" placeholder="Penulis">
+        <select id="bookCategory"><option>Umum</option><option>Islam dan Keislaman</option><option>Pendidikan</option><option>Sains dan Teknologi</option><option>Sejarah</option><option>Sastra</option></select>
+        <input id="bookUrl" type="url" placeholder="URL sumber buku (https://...) *">
+      </div><div class="admin-actions"><button class="btn" id="addBook">Tambah Buku</button><button class="btn btn-outline" id="exportCsv">Ekspor CSV</button><label class="btn btn-outline" for="csvFile">Impor CSV</label><input id="csvFile" type="file" accept=".csv,text/csv" hidden></div>
+      <p style="font-size:12px;color:var(--muted)">Format CSV: title,author,category,url. Baris pertama harus berisi nama kolom tersebut.</p>
+    </section>
+    <section id="tentang" style="margin-top:42px"><div class="section-head"><div><h2>Tentang PUSTAKA CERDAS</h2><p>Tempat menemukan pintu menuju sumber pengetahuan.</p></div></div><p style="max-width:760px;color:var(--muted);line-height:1.8">PUSTAKA CERDAS merupakan konsep perpustakaan digital terbuka yang mengumpulkan informasi katalog dan tautan menuju sumber bacaan. Kami mengutamakan sumber yang legal, dapat diakses, dan memiliki informasi penerbitan yang jelas.</p></section>
+  </main>
+  <footer><div class="footer-inner"><div><b>✦ PUSTAKA CERDAS</b><p>Ribuan Buku, Satu Pintu Menuju Ilmu.</p></div><p>© <span id="year"></span> PUSTAKA CERDAS. Dibangun untuk memperluas akses pengetahuan.</p></div></footer>
+<script>
+  const starterBooks = [
+    {title:"Pride and Prejudice",author:"Jane Austen",category:"Sastra",url:"https://www.gutenberg.org/ebooks/1342",added:1},
+    {title:"The Adventures of Sherlock Holmes",author:"Arthur Conan Doyle",category:"Sastra",url:"https://www.gutenberg.org/ebooks/1661",added:2},
+    {title:"A Tale of Two Cities",author:"Charles Dickens",category:"Sejarah",url:"https://www.gutenberg.org/ebooks/98",added:3},
+    {title:"Biology 2e",author:"OpenStax",category:"Sains dan Teknologi",url:"https://openstax.org/details/books/biology-2e",added:4},
+    {title:"Psychology 2e",author:"OpenStax",category:"Pendidikan",url:"https://openstax.org/details/books/psychology-2e",added:5},
+    {title:"Principles of Economics 3e",author:"OpenStax",category:"Pendidikan",url:"https://openstax.org/details/books/principles-economics-3e",added:6}
+  ];
+  let books = JSON.parse(localStorage.getItem("pc_books") || "null") || starterBooks;
+  let activeCategory = "Semua";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function save(){localStorage.setItem("pc_books",JSON.stringify(books))}
+  function categories(){return ["Semua",...new Set(books.map(b=>b.category).filter(Boolean))]}
+  function render(){
+    $("totalBooks").textContent=books.length.toLocaleString("id-ID");
+    $("totalCategories").textContent=categories().length-1;
+    $("categoryList").innerHTML=categories().map(c=>`<button class="chip ${c===activeCategory?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+    document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.cat;render()}));
+    const q=$("searchInput").value.toLowerCase().trim();
+    let shown=books.filter(b=>(activeCategory==="Semua"||b.category===activeCategory)&&[b.title,b.author,b.category].join(" ").toLowerCase().includes(q));
+    if($("sortSelect").value==="title") shown.sort((a,b)=>a.title.localeCompare(b.title));
+    else shown.sort((a,b)=>(b.added||0)-(a.added||0));
+    $("bookGrid").innerHTML=shown.map((b,i)=>`<article class="book"><div class="cover"><div class="covertext"><b>${esc(b.title)}</b><small>${esc(b.category)}</small></div></div><div class="bookbody"><div class="tag">${esc(b.category)}</div><h3>${esc(b.title)}</h3><div class="author">${esc(b.author||"Penulis tidak dicantumkan")}</div><div class="bookfoot"><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Buka sumber ↗</a><span style="font-size:11px;color:#84928b">#${String(i+1).padStart(3,"0")}</span></div></div></article>`).join("");
+    $("emptyState").style.display=shown.length?"none":"block";
+  }
+  $("searchInput").addEventListener("input",render);$("searchBtn").addEventListener("click",render);$("sortSelect").addEventListener("change",render);
+  $("adminToggle").addEventListener("click",()=>{$("adminPanel").classList.toggle("open");$("adminPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  $("addBook").addEventListener("click",()=>{const title=$("bookTitle").value.trim(),url=$("bookUrl").value.trim();if(!title||!url){alert("Judul dan URL sumber wajib diisi.");return}try{const u=new URL(url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw 0}catch(e){alert("Masukkan URL http atau https yang valid.");return}books.push({title,author:$("bookAuthor").value.trim(),category:$("bookCategory").value,url,added:Date.now()});save();["bookTitle","bookAuthor","bookUrl"].forEach(id=>$(id).value="");activeCategory="Semua";render();alert("Buku ditambahkan pada katalog demo.")});
+  function csvEscape(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+  $("exportCsv").addEventListener("click",()=>{const rows=[["title","author","category","url"],...books.map(b=>[b.title,b.author,b.category,b.url])];const blob=new Blob([rows.map(r=>r.map(csvEscape).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="koleksi-pustaka-cerdas.csv";a.click();URL.revokeObjectURL(a.href)});
+  $("csvFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const lines=(await f.text()).split(/\r?\n/).filter(Boolean);const parse=line=>{let out=[],v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){out.push(v);v=""}else v+=c}out.push(v);return out};const head=parse(lines.shift()).map(x=>x.trim().toLowerCase());const ix=k=>head.indexOf(k);if(ix("title")<0||ix("url")<0){alert("CSV wajib memiliki kolom title dan url.");return}let added=0;for(const line of lines){const r=parse(line),url=r[ix("url")]||"",title=r[ix("title")]||"";try{const u=new URL(url);if(title&&(u.protocol==="https:"||u.protocol==="http:")){books.push({title,author:r[ix("author")]||"",category:r[ix("category")]||"Umum",url,added:Date.now()+added});added++}}catch(_){}}save();render();alert(added+" buku berhasil diimpor ke katalog demo.");e.target.value=""});
+  $("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
